@@ -1,0 +1,21 @@
+{
+  "name": "birthday-invite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Themeable birthday party invite with RSVP tracking (kids and adults), hosted on GitHub Pages.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

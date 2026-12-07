@@ -1,0 +1,33 @@
+/* Pup rescue extras. Colors and fonts are set from theme.json; this file only adds the look. */
+.hero h1 { text-shadow: 3px 3px 0 var(--c-accent); }
+.badge-label::before { content: "\2605  "; }
+.mission { border-top: 10px solid var(--c-secondary); }
+.rsvp { border-top: 10px solid var(--c-primary); }
+.btn { box-shadow: 0 4px 0 var(--c-text); }
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--c-text); }
+
+/* Sunny sky scene behind the header: sky, soft light rays, two clouds, grassy hills. Original artwork. */
+.hero {
+  position: relative;
+  margin: -1rem -1rem 0;
+  padding: 1.5rem 1rem 5.5rem;
+  border-radius: 0 0 28px 28px;
+  overflow: hidden;
+  background:
+    url("assets/hills.svg") bottom / 100% 90px no-repeat,
+    repeating-conic-gradient(from 0deg at 50% 38%, rgba(255, 255, 255, 0.16) 0deg 9deg, transparent 9deg 22deg),
+    linear-gradient(#2f86e0, #7cc3ff 70%, #c9e9ff);
+}
+.hero::before, .hero::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 24px -14px 0 6px #fff, 52px 0 0 0 #fff;
+  opacity: 0.92;
+}
+.hero::before { width: 70px; height: 26px; top: 34px; left: 22px; }
+.hero::after { width: 56px; height: 22px; top: 92px; right: 70px; }
+.hero > * { position: relative; }
+.hero h1 { color: #fff; text-shadow: 3px 3px 0 var(--c-text); }
+.hero .intro { color: #fff; font-weight: 700; text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35); }

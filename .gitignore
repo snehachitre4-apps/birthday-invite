@@ -1,0 +1,32 @@
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Node / Vite
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Logs & temp
+*.log
+npm-debug.log*
+yarn-error.log*
+tmp/
+temp/
+
+# Apps Script local tooling (clasp), if ever used
+.clasprc.json

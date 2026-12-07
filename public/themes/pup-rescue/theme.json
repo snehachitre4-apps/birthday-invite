@@ -1,0 +1,52 @@
+{
+  "id": "pup-rescue",
+  "name": "Pup Rescue",
+  "event": {
+    "childName": "Jesvika",
+    "age": 5,
+    "date": "2027-01-03",
+    "startTime": "11:00",
+    "endTime": "",
+    "timeZone": "America/Chicago",
+    "venueName": "The Lookout",
+    "address": "14493 S Rene St, Olathe, KS 66062",
+    "rsvpDeadline": "2026-12-31T23:59:59-06:00",
+    "hostContact": "",
+    "maxKidsPerReply": 10,
+    "maxAdultsPerReply": 10
+  },
+  "text": {
+    "pageTitle": "Jesvika's Pup Rescue Birthday!",
+    "badge": "All Paws on Deck!",
+    "headline": "Jesvika is turning 5!",
+    "intro": "Calling all little heroes! Join Jesvika's rescue team for cake, friends and lots of fun. Every little hero takes home a certificate!",
+    "missionLabel": "Mission details",
+    "rsvpHeading": "Will your family join the mission?",
+    "rsvpNote": "You can change your reply any time before the deadline. Just send it again with the same phone or email.",
+    "yesLabel": "Yes, we'll be there!",
+    "noLabel": "Sorry, we can't make it",
+    "submitLabel": "Send RSVP",
+    "thanksYes": "Woof! All paws on deck. See you at the party!",
+    "thanksNo": "Thanks for letting us know. We'll miss you!",
+    "closedMessage": "RSVPs are closed. Please contact the host if your plans change.",
+    "footer": "Made with paws and love"
+  },
+  "colors": {
+    "primary": "#d7263d",
+    "secondary": "#1b6ac9",
+    "accent": "#ffc914",
+    "background": "#eaf4ff",
+    "surface": "#ffffff",
+    "text": "#1c2340"
+  },
+  "fonts": {
+    "heading": "Baloo 2",
+    "body": "Nunito",
+    "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap"
+  },
+  "images": {
+    "hero": "builtin:rescue-medal",
+    "pattern": "assets/paw-pattern.svg",
+    "gallery": []
+  }
+}
