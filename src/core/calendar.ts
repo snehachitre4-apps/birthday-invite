@@ -24,6 +24,8 @@ export function ordinal(n: number): string {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 }
 
+const where = (t: Theme) => `${t.event.venueName}, ${t.event.address}`;
+
 export function googleCalendarUrl(t: Theme): string {
   const e = t.event;
   const params = new URLSearchParams({
@@ -31,7 +33,7 @@ export function googleCalendarUrl(t: Theme): string {
     text: title(t),
     dates: `${compact(e.date, e.startTime)}/${compact(e.date, calendarEnd(t))}`,
     ctz: e.timeZone,
-    location: `${e.venueName}, ${e.address}`,
+    location: where(t),
     details: t.text.intro,
   });
   return `https://calendar.google.com/calendar/render?${params}`;
@@ -53,7 +55,7 @@ export function buildIcs(t: Theme, now: Date = new Date()): string {
     `DTSTART;TZID=${e.timeZone}:${compact(e.date, e.startTime)}`,
     `DTEND;TZID=${e.timeZone}:${compact(e.date, calendarEnd(t))}`,
     `SUMMARY:${esc(title(t))}`,
-    `LOCATION:${esc(`${e.venueName}, ${e.address}`)}`,
+    `LOCATION:${esc(where(t))}`,
     `DESCRIPTION:${esc(t.text.intro)}`,
     'END:VEVENT',
     'END:VCALENDAR',

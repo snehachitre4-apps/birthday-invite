@@ -13,13 +13,14 @@
     "rsvpDeadline": "2026-12-31T23:59:59-06:00",
     "hostContact": "",
     "maxKidsPerReply": 10,
-    "maxAdultsPerReply": 10
+    "maxAdultsPerReply": 10,
+    "requireCode": false
   },
   "text": {
     "pageTitle": "Jesvika's Pup Rescue Birthday!",
     "badge": "All Paws on Deck!",
     "headline": "Jesvika is turning 5!",
-    "intro": "Calling all little heroes! Join Jesvika's rescue team for cake, friends and lots of fun. Every little hero takes home a certificate!",
+    "intro": "Calling all little heroes! Join Jesvika's rescue team for cake, friends and lots of fun.",
     "missionLabel": "Mission details",
     "rsvpHeading": "Will your family join the mission?",
     "rsvpNote": "You can change your reply any time before the deadline. Just send it again with the same phone or email.",
@@ -45,8 +46,17 @@
     "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap"
   },
   "images": {
-    "hero": "builtin:rescue-medal",
+    "hero": "assets/my-images/party-logo.png",
     "pattern": "assets/paw-pattern.svg",
-    "gallery": []
+    "gallery": [
+      {
+        "src": "assets/my-images/pups-banner.webp",
+        "alt": "Party banner with the rescue pups"
+      },
+      {
+        "src": "assets/my-images/pups-poster.webp",
+        "alt": "Jesvika's party poster with four rescue pups"
+      }
+    ]
   }
 }

@@ -7,9 +7,10 @@ import type { RsvpRecord } from '../core/totals';
 const RAW_URL = (import.meta.env.VITE_RSVP_URL as string | undefined) ?? '';
 export const DEMO_MODE = !RAW_URL || RAW_URL.includes('YOUR_DEPLOYMENT_ID');
 export const DEMO_HOST_KEY = 'demo';
+export const DEMO_PARTY_CODE = 'DEMO';
 const DEMO_STORE = 'birthday-invite-demo-rsvps';
 
-export type SubmitResult = { ok: true; updated: boolean } | { ok: false; message: string };
+export type SubmitResult = { ok: true; updated: boolean } | { ok: false; message: string; badCode?: boolean };
 export type RecordsResult = { ok: true; records: RsvpRecord[] } | { ok: false; message: string; badKey?: boolean };
 
 function demoRead(): RsvpRecord[] {
@@ -22,6 +23,7 @@ function demoRead(): RsvpRecord[] {
 
 export async function submitRsvp(rsvp: Rsvp, honeypot = ''): Promise<SubmitResult> {
   if (DEMO_MODE) {
+    if (rsvp.code && rsvp.code.toUpperCase() !== DEMO_PARTY_CODE) return { ok: false, message: 'That party code is not right.', badCode: true };
     const rows = demoRead();
     const updated = rows.some((r) => r.contactKey === rsvp.contactKey);
     const record: RsvpRecord = {
@@ -40,7 +42,7 @@ export async function submitRsvp(rsvp: Rsvp, honeypot = ''): Promise<SubmitResul
       body: JSON.stringify({ action: 'rsvp', ...rsvp, website: honeypot }),
     });
     const data = (await res.json()) as { ok: boolean; updated?: boolean; error?: string };
-    return data.ok ? { ok: true, updated: !!data.updated } : { ok: false, message: data.error ?? 'Something went wrong.' };
+    return data.ok ? { ok: true, updated: !!data.updated } : { ok: false, message: data.error ?? 'Something went wrong.', badCode: data.error === 'That party code is not right.' };
   } catch {
     return { ok: false, message: 'Could not reach the RSVP service. Please check your connection and try again.' };
   }

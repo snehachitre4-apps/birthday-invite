@@ -47,7 +47,7 @@ The source of truth is the Google Sheet: one row per family, keyed by their phon
 - **Changing a reply:** the same phone or email replaces that family's row, so nobody is counted twice. Emails ignore
   capital letters; phones ignore spaces, dashes and brackets.
 - **Totals** (`src/core/totals.ts`): kids, adults and families add up only the latest "yes" reply per family.
-- **Tests:** `tests/unit/` covers the theme checks, RSVP rules, deadline, totals and calendar links (25 tests).
+- **Tests:** `tests/unit/` covers the theme checks, RSVP rules, deadline, totals and calendar links (27 tests).
 
 ## Run it locally (one command after install)
 
@@ -63,10 +63,14 @@ Other commands: `npm test` (unit tests), `npm run build` (production build into 
 
 ## Fill in the party details
 
-Edit `public/themes/pup-rescue/theme.json`. Current party: Sunday 3 January 2027, 11:00 AM onwards, The Lookout, Olathe, KS.
+Edit `public/themes/pup-rescue/theme.json`. Current party: Sunday 3 January 2027, 11:00 AM onwards, The Lookout, 14493 S Rene St, Olathe, KS 66062.
+
+The full address is on the public page for now (the hosts chose this for a limited time). To hide it again, set
+`event.address` to just the city and text the address to guests instead. Optional extra, off by default:
+`event.requireCode: true` asks for the `INVITE_CODE` party code before an RSVP is accepted.
 
 - `event.date` (YYYY-MM-DD), `event.startTime`, `event.endTime` (24-hour, e.g. 14:00; leave `endTime` empty for "onwards", and calendar links then block out 3 hours)
-- `event.venueName`, `event.address`, and optionally `event.hostContact`
+- `event.venueName`, `event.address` (city only, it is public), and optionally `event.hostContact`
 - `event.rsvpDeadline` is set to 31 December 2026, end of day Central time. If you change it, change `DEADLINE` in
   `apps-script/Code.gs` too.
 
@@ -81,7 +85,8 @@ family photos; the invite is public to anyone with the link.
 1. Create a new Google Sheet (any name).
 2. In the Sheet, open **Extensions > Apps Script**. Delete what is there and paste all of `apps-script/Code.gs`. Save.
 3. In Apps Script, open **Project Settings > Script properties > Add script property**:
-   `HOST_KEY` = a secret word only the hosts know.
+   `HOST_KEY` = a secret word only the hosts know. Optional: `INVITE_CODE` = a party code such as `JESVIKA5`
+   (only used when `event.requireCode` is true; RSVPs without it are refused).
 4. Click **Deploy > New deployment**, pick type **Web app**, set *Execute as* **Me** and *Who has access* **Anyone**.
    Approve the permissions Google asks for (it is your own script). Copy the web app URL.
 5. Copy `.env.example` to `.env` and set `VITE_RSVP_URL` to that URL. Restart `npm run dev`.
@@ -101,4 +106,3 @@ If you edit `Code.gs` later, use **Deploy > Manage deployments > Edit > New vers
 ## License
 
 MIT, see `LICENSE`.
-"# birthday-invite" 

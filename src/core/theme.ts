@@ -18,7 +18,9 @@ export interface Theme {
     endTime: string; // HH:MM, 24h, or "" for "onwards"
     timeZone: string; // IANA, e.g. America/Chicago
     venueName: string;
-    address: string;
+    address: string; // shown on the public page
+    addressNote?: string; // optional line under the address, e.g. "we'll text you the address"
+    requireCode?: boolean; // guests need the party code from the host's message to RSVP
     rsvpDeadline: string; // ISO 8601 with offset
     hostContact: string;
     maxKidsPerReply: number;
@@ -27,7 +29,7 @@ export interface Theme {
   text: Record<TextKey, string>;
   colors: Record<ColorKey, string>;
   fonts: { heading: string; body: string; googleFontsUrl: string };
-  images: { hero: string; pattern: string; gallery: GalleryImage[] };
+  images: { hero: string; pattern: string; gallery: GalleryImage[]; medalCenter?: string };
 }
 
 export const TEXT_KEYS = [
@@ -66,6 +68,8 @@ export function parseTheme(raw: unknown): Theme {
       if (!isStr(ev[k]) || !(ev[k] as string).trim()) p.push(`event.${k} is required`);
     }
     if (!isStr(ev.hostContact)) p.push('event.hostContact must be text (can be empty)');
+    if (ev.addressNote !== undefined && !isStr(ev.addressNote)) p.push('event.addressNote must be text');
+    if (ev.requireCode !== undefined && typeof ev.requireCode !== 'boolean') p.push('event.requireCode must be true or false');
     if (!Number.isInteger(ev.age) || (ev.age as number) < 1 || (ev.age as number) > 120) p.push('event.age must be a whole number from 1 to 120');
     if (!isStr(ev.date) || !DATE.test(ev.date) || Number.isNaN(Date.parse(ev.date))) p.push('event.date must be YYYY-MM-DD');
     if (!isStr(ev.startTime) || !TIME.test(ev.startTime)) p.push('event.startTime must be HH:MM');
@@ -96,6 +100,9 @@ export function parseTheme(raw: unknown): Theme {
   if (!isObj(images) || !isStr(images.hero) || !isStr(images.pattern) || !Array.isArray(images.gallery)) {
     p.push('images needs hero, pattern and a gallery list');
   } else {
+    if (images.medalCenter !== undefined && (!isStr(images.medalCenter) || images.medalCenter.includes('..') || /^[a-z]+:/i.test(images.medalCenter))) {
+      p.push('images.medalCenter must be a path inside the theme folder');
+    }
     images.gallery.forEach((g, i) => {
       if (!isObj(g) || !isStr(g.src) || !g.src || !isStr(g.alt)) p.push(`images.gallery[${i}] needs src and alt`);
       else if (g.src.includes('..') || /^[a-z]+:/i.test(g.src)) p.push(`images.gallery[${i}].src must be a path inside the theme folder`);

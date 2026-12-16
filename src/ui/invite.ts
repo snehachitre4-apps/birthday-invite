@@ -8,13 +8,13 @@ export function renderInvite(root: HTMLElement, t: Theme) {
   const when = formatWhen(t);
   const mapUrl = `https://www.openstreetmap.org/search?query=${encodeURIComponent(e.address)}`;
   const gallery = t.images.gallery
-    .map((g) => `<img src="${esc(themeAsset(g.src))}" alt="${esc(g.alt)}" loading="lazy" />`)
+    .map((g) => `<img src="${esc(themeAsset(g.src))}" alt="${esc(g.alt)}" />`)
     .join('');
 
   document.title = t.text.pageTitle;
   root.innerHTML = `
     <header class="hero">
-      ${t.images.hero === BUILTIN_BADGE ? rescueMedal(t) : `<img class="hero-badge" src="${esc(themeAsset(t.images.hero))}" alt="" width="180" height="180" />`}
+      ${t.images.hero === BUILTIN_BADGE ? rescueMedal(t) : `<img class="hero-badge" src="${esc(themeAsset(t.images.hero))}" alt="" width="360" height="313" />`}
       <p class="badge-label">${esc(t.text.badge)}</p>
       <h1>${esc(t.text.headline)}</h1>
       <p class="intro">${esc(t.text.intro)}</p>
@@ -28,7 +28,7 @@ export function renderInvite(root: HTMLElement, t: Theme) {
       <dl>
         <div><dt>For</dt><dd>${esc(e.childName)}'s ${ordinal(e.age)} birthday</dd></div>
         <div><dt>When</dt><dd>${esc(when.day)}<br />${esc(when.time)}</dd></div>
-        <div><dt>Where</dt><dd>${esc(e.venueName)}<br /><a href="${mapUrl}" target="_blank" rel="noopener">${esc(e.address)}</a></dd></div>
+        <div><dt>Where</dt><dd>${esc(e.venueName)}<br /><a href="${mapUrl}" target="_blank" rel="noopener">${esc(e.address)}</a>${e.addressNote ? `<br /><small class="addr-note">${esc(e.addressNote)}</small>` : ''}</dd></div>
         <div><dt>RSVP by</dt><dd>${esc(formatDeadline(t))}</dd></div>
         ${e.hostContact ? `<div><dt>Questions</dt><dd>${esc(e.hostContact)}</dd></div>` : ''}
       </dl>
@@ -45,6 +45,15 @@ export function renderInvite(root: HTMLElement, t: Theme) {
 
     <footer class="site-footer">${esc(t.text.footer)}</footer>
   `;
+
+  // Size each picture by its own shape so side-by-side photos line up at the same height, uncropped.
+  root.querySelectorAll<HTMLImageElement>('.gallery img').forEach((img) => {
+    const fit = () => {
+      if (img.naturalWidth && img.naturalHeight) img.style.flexGrow = String(img.naturalWidth / img.naturalHeight);
+    };
+    if (img.complete) fit();
+    else img.addEventListener('load', fit, { once: true });
+  });
 
   const ics = root.querySelector<HTMLAnchorElement>('#ics-link')!;
   ics.href = URL.createObjectURL(new Blob([buildIcs(t)], { type: 'text/calendar' }));

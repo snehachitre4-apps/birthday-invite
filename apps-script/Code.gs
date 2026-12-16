@@ -3,7 +3,8 @@
  *
  * Setup is in the README ("Connect the Google Sheet"). In short:
  *   1. Make a Google Sheet, open Extensions > Apps Script, paste this file.
- *   2. Project Settings > Script properties: add HOST_KEY (a secret word for the hosts).
+ *   2. Project Settings > Script properties: add HOST_KEY (a secret word for the hosts)
+ *      and, optionally, INVITE_CODE (the party code you put in your invite message; RSVPs without it are refused).
  *   3. Deploy > New deployment > Web app; Execute as: Me; Who has access: Anyone.
  *   4. Put the web app URL in VITE_RSVP_URL.
  *
@@ -29,6 +30,11 @@ function doPost(e) {
     if (body.action !== 'rsvp') return json({ ok: false, error: 'unknown action' });
     if (new Date().getTime() > new Date(CONFIG.DEADLINE).getTime()) {
       return json({ ok: false, error: 'RSVPs are closed. Please contact the host.' });
+    }
+    var props = PropertiesService.getScriptProperties();
+    var inviteCode = props.getProperty('INVITE_CODE');
+    if (inviteCode && String(body.code || '').trim().toUpperCase() !== inviteCode.trim().toUpperCase()) {
+      return json({ ok: false, error: 'That party code is not right.' });
     }
     var r = validate(body);
     if (r.error) return json({ ok: false, error: r.error });

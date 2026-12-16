@@ -56,6 +56,13 @@ describe('validateRsvp', () => {
     expect(r.ok && [r.value.kids, r.value.adults]).toEqual([0, 0]);
   });
 
+  it('needs the party code when the theme asks for one', () => {
+    const r = validateRsvp(good, { ...limits, requireCode: true }, before);
+    expect(!r.ok && r.errors.code).toBeTruthy();
+    const ok = validateRsvp({ ...good, code: ' jesvika5 ' }, { ...limits, requireCode: true }, before);
+    expect(ok.ok && ok.value.code).toBe('jesvika5');
+  });
+
   it('reports name, contact and note problems together', () => {
     const r = validateRsvp({ ...good, name: '  ', contact: 'x', note: 'n'.repeat(301) }, limits, before);
     expect(!r.ok && Object.keys(r.errors).sort()).toEqual(['contact', 'name', 'note']);

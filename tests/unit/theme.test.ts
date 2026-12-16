@@ -35,6 +35,15 @@ describe('parseTheme', () => {
     expect(() => parseTheme(bad)).toThrow('endTime must be after startTime');
   });
 
+  it('accepts an optional address note', () => {
+    const withNote = raw();
+    withNote.event.addressNote = 'We will text you the address.';
+    expect(parseTheme(withNote).event.addressNote).toMatch(/text you/);
+    const bad = raw();
+    bad.event.addressNote = 5;
+    expect(() => parseTheme(bad)).toThrow('addressNote must be text');
+  });
+
   it('allows an open-ended party (no end time)', () => {
     const t = raw();
     t.event.endTime = '';

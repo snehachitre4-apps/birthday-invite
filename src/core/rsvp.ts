@@ -8,9 +8,11 @@ export interface RsvpInput {
   kids: number;
   adults: number;
   note?: string;
+  code?: string; // party code from the host's message; checked by the server
 }
 
-export interface Rsvp extends Required<RsvpInput> {
+export interface Rsvp extends Required<Omit<RsvpInput, 'code'>> {
+  code: string;
   contactKey: string;
 }
 
@@ -18,6 +20,7 @@ export interface RsvpLimits {
   maxKids: number;
   maxAdults: number;
   deadline: string; // ISO date-time
+  requireCode?: boolean;
 }
 
 export type RsvpResult =
@@ -52,6 +55,9 @@ export function validateRsvp(input: RsvpInput, limits: RsvpLimits, now: Date): R
   const key = contactKey(input.contact ?? '');
   if (!key) errors.contact = 'Please enter a phone number or email.';
 
+  const code = (input.code ?? '').trim();
+  if (limits.requireCode && !code) errors.code = 'Please enter the party code from your invite message.';
+
   const note = (input.note ?? '').trim();
   if (note.length > NOTE_MAX) errors.note = `Please keep the note under ${NOTE_MAX} characters.`;
 
@@ -71,6 +77,6 @@ export function validateRsvp(input: RsvpInput, limits: RsvpLimits, now: Date): R
   if (Object.keys(errors).length) return { ok: false, errors };
   return {
     ok: true,
-    value: { name, contact: (input.contact ?? '').trim(), contactKey: key!, attending: !!input.attending, kids, adults, note },
+    value: { name, contact: (input.contact ?? '').trim(), contactKey: key!, attending: !!input.attending, kids, adults, note, code },
   };
 }

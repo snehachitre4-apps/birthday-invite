@@ -5,7 +5,7 @@ import { esc } from './loadTheme';
 
 export function renderRsvpForm(slot: HTMLElement, t: Theme) {
   const e = t.event;
-  const limits = { maxKids: e.maxKidsPerReply, maxAdults: e.maxAdultsPerReply, deadline: e.rsvpDeadline };
+  const limits = { maxKids: e.maxKidsPerReply, maxAdults: e.maxAdultsPerReply, deadline: e.rsvpDeadline, requireCode: !!e.requireCode };
 
   if (isClosed(e.rsvpDeadline, new Date())) {
     slot.innerHTML = `<p class="notice">${esc(t.text.closedMessage)}</p>`;
@@ -14,13 +14,19 @@ export function renderRsvpForm(slot: HTMLElement, t: Theme) {
 
   slot.innerHTML = `
     <p class="hint">${esc(t.text.rsvpNote)}</p>
-    ${DEMO_MODE ? '<p class="notice demo">Demo mode: replies are saved in this browser only until the Google Sheet is connected.</p>' : ''}
+    ${DEMO_MODE ? `<p class="notice demo">Demo mode: replies are saved in this browser only until the Google Sheet is connected.${e.requireCode ? ' The party code is DEMO.' : ''}</p>` : ''}
     <form novalidate>
       <fieldset class="choice">
         <legend>Can you come?</legend>
         <label><input type="radio" name="attending" value="yes" checked /> ${esc(t.text.yesLabel)}</label>
         <label><input type="radio" name="attending" value="no" /> ${esc(t.text.noLabel)}</label>
       </fieldset>
+
+      ${e.requireCode ? `<label class="field">Party code
+        <input name="code" autocomplete="off" autocapitalize="characters" required />
+        <small>It's in the message the host sent you with this link.</small>
+        <span class="err" data-for="code"></span>
+      </label>` : ''}
 
       <label class="field">Your name (or family name)
         <input name="name" autocomplete="name" maxlength="${NAME_MAX}" required />
@@ -78,6 +84,7 @@ export function renderRsvpForm(slot: HTMLElement, t: Theme) {
       kids: Number(val('kids')),
       adults: Number(val('adults')),
       note: val('note'),
+      code: e.requireCode ? val('code') : '',
     };
     const result = validateRsvp(input, limits, new Date());
     if (!result.ok) {
@@ -96,7 +103,8 @@ export function renderRsvpForm(slot: HTMLElement, t: Theme) {
     button.textContent = t.text.submitLabel;
 
     if (!sent.ok) {
-      slot.querySelector('.form-err')!.textContent = sent.message;
+      const target = sent.badCode ? slot.querySelector('.err[data-for="code"]') : null;
+      (target ?? slot.querySelector('.form-err'))!.textContent = sent.message;
       return;
     }
     const v = result.value;
